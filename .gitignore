@@ -1,0 +1,24 @@
+# Generated media and metadata
+/outputs/
+*.mp4
+*.mov
+*.meta.mp4
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# macOS
+.DS_Store
+._*
+
+# Editors
+.vscode/
+.idea/
+
+# Local config / secrets
+.env
+.env.*
