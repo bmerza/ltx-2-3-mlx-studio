@@ -1,6 +1,8 @@
 # LTX-2.3 MLX Studio
 
-A single-file, zero-dependency web UI for the **LTX-2.3 22B RAM-12GB MLX** video model on Apple Silicon. It wraps the `ltx-2-mlx` command line tool with a local browser interface for text-to-video, image-to-video, video-to-video, storyboard queues, prompt enhancement with Gemma, live hardware telemetry, and FFmpeg merging — all in one Python file using only the standard library.
+A single-file, zero-dependency web UI for the **LTX-2.3 22B RAM-12GB MLX** video model on Apple Silicon. It wraps the `ltx-2-mlx` command line tool with a local browser interface for text-to-video, image-to-video, video-to-video, **long-form storyboard films**, prompt enhancement with Gemma, live hardware telemetry, and FFmpeg merging — all in one Python file using only the standard library.
+
+> **The headline feature — long videos, not just clips.** The **Storyboard Queue** chains an unlimited number of scenes of variable duration (**0.5–20 s each**) through the previous clip's **last frame** (*extend last frame*). Each new scene literally starts from the exact frame where the previous one ended, so you can assemble **multi-minute, seamless videos** from short LTX generations. Ten ready-made **cinematic templates** get you started instantly.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
@@ -14,6 +16,8 @@ A single-file, zero-dependency web UI for the **LTX-2.3 22B RAM-12GB MLX** video
 ## Table of contents
 
 - [Screenshots](#screenshots)
+- [Long-form video & last-frame chaining](#long-form-video--last-frame-chaining)
+- [Cinematic templates](#cinematic-templates)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -43,12 +47,64 @@ A single-file, zero-dependency web UI for the **LTX-2.3 22B RAM-12GB MLX** video
 
 ---
 
+## Long-form video & last-frame chaining
+
+LTX generates short clips. The studio turns those clips into **films of any length** by treating the storyboard queue as a chain:
+
+1. **Every scene has its own duration.** Anything from **0.5 s to 20 s**, set independently per clip — a 2-second reaction shot, a 12-second establishing sweep, a 6-second dialogue beat. Mix them freely.
+2. **Every scene after the first is chained.** The checkbox **Extend from Clip #N last frame** makes the queue extract the previous clip's final frame with FFmpeg and feed it as Frame 0 of the next clip (V2V `last_frame_extend`, strength `0.78–0.85`). Motion, lighting and composition continue instead of cutting.
+3. **There is no hard limit on the number of scenes.** Add as many segments as you need; the total length is simply the sum of the clip durations.
+4. **One upload seeds the whole film.** The **Start Image** is used as Frame 0 of *Clip #1* only. Every later clip inherits continuity from the previous clip automatically.
+5. **One click merges everything.** **🎬 Merge Completed Clips (FFmpeg)** concatenates the finished segments into a single movie.
+
+**How long can it get?**
+
+| Scenes | Average scene | Resulting film |
+| --- | --- | --- |
+| 10 | 10 s | ~1 min 40 s |
+| 20 | 15 s | ~5 min |
+| 40 | 15 s | ~10 min |
+| 80 | 15 s | ~20 min |
+
+> Because each scene chains from the previous last frame, the joins are invisible: the model continues the *same* shot rather than starting a new one. Keep segments around 3–8 s for the most stable identity, and reuse the same seed for maximum consistency.
+
+### Recommended loop
+
+1. Load a **Start Image** (or skip it for pure text-to-video).
+2. Pick a **cinematic template** (below) or add your own segments.
+3. Set per-clip durations; leave **Extend from Clip #N last frame** checked on every clip after the first.
+4. **Run Queue**, then **Merge Completed Clips**.
+
+---
+
+## Cinematic templates
+
+Section **2. Storyboard Queue** ships with ten ready-made multi-shot sequences. Pick one from **🎬 Cinematic Template → Load Template**; it replaces the queue with fully composed clips (identity anchor + action + look), correct durations, and last-frame links already enabled on every clip after the first. Edit any line afterwards.
+
+| Template | Shots | Built-in length | Arc |
+| --- | --- | --- | --- |
+| **Three-Act Short Film** | 3 | ~26 s | Establish → Confront → Resolve |
+| **Hero's Journey** | 5 | ~34 s | Ordinary World → Call to Adventure → Crossing the Threshold → Ordeal → Return |
+| **Product Commercial** | 4 | ~19 s | Teaser → Macro Detail → Hero Shot → Call to Action |
+| **Documentary Montage** | 4 | ~27 s | Establishing → Subject Portrait → Detail Cutaway → Pull-back |
+| **Music Video Beat Montage** | 4 | ~22 s | Verse → Build → Chorus → Drop |
+| **Horror Slow-Burn** | 4 | ~28 s | Calm → Unease → Reveal → Chase |
+| **Travel Postcard** | 4 | ~27 s | Arrival → Explore → Golden Hour → Farewell |
+| **Action Chase** | 4 | ~24 s | Setup → Pursuit → Obstacle → Escape |
+| **Romance Meet-Cute** | 4 | ~27 s | Glance → Approach → Connection → Parting |
+| **Nature Timelapse Epic** | 4 | ~26 s | Dawn → Day → Storm → Dusk |
+
+*Built-in length* is the sum of the template's starting durations. Every clip can be stretched to 20 s and you can append as many extra segments as you like, so each template is a starting point for a much longer film.
+
+---
+
 ## Features
 
 - **Text-to-video** generation with distilled, two-stage, two-stages-HQ and one-stage pipelines.
 - **Image-to-video (I2V)** with start/end frames, per-frame `strength` and `mode` (`auto`, `replace`, `guide`).
 - **Video-to-video (V2V)** with presets (style transfer, relighting, weather, motion extension, detail upscale) and three conditioning strategies: native `--video`, dense keyframes (4/8), and last-frame extension.
-- **Storyboard queue** — add, edit, reorder-free multi-segment batches; per-clip duration (0.5–20 s), automatic duration estimation from prompt complexity, per-clip Gemma enhancement, and one-click FFmpeg merge.
+- **Long-form storyboard films** — an unlimited number of scenes, each **0.5–20 s** and independently timed, chained end-to-start through **extend last frame**, with automatic duration estimation from prompt complexity, per-clip Gemma enhancement, and one-click FFmpeg merge. Build 5-, 10- or 20-minute videos from short clips.
+- **10 cinematic templates** — Three-Act, Hero's Journey, Product Commercial, Documentary, Music Video, Horror, Travel, Action Chase, Romance and Nature Epic, each loading a ready-to-run multi-shot sequence.
 - **Editable identity anchor** — a fixed character/style block prepended automatically to every queue clip, so faces, wardrobe and props stay consistent across shots. Includes a matching *look/lighting* block.
 - **Prompt assistant** — Gemma-powered prompt enhancement, plus a bold-word synonym picker.
 - **Start image for the queue** — the uploaded start frame is used as Frame 0 of the first storyboard segment automatically.
@@ -114,7 +170,7 @@ The CLI capabilities (`--video` vs. keyframe fallback, `--no-audio`) are detecte
 | --- | --- |
 | **1. Prompt & Gemma prompt enhancer** | Main prompt, enhancement, bold-word synonym picker, negative prompt. |
 | **1b. Identity Anchor & Look** | Editable, fixed blocks prepended to every queue clip. |
-| **2. Storyboard Queue** | Multi-segment batch with per-clip duration, continuity, enhancement and merge. |
+| **2. Storyboard Queue** | Long-form chained scenes, 10 cinematic templates, per-clip duration, last-frame continuity, enhancement and merge. |
 | **3. Image- & Video-to-Video** | Start/end frames, V2V presets, last-output extension. |
 | **4. Pipeline, Resolution, FPS & Duration** | Sampling pipeline, resolution presets, FPS, frame count, seed, steps, tiling, flags. |
 | **Right column** | Live telemetry and execution logs. |
@@ -138,14 +194,16 @@ The storyboard queue keeps a *fixed* description of your characters (the **ident
 <identical in every clip>
 ```
 
-1. Open **1b. Identity Anchor & Look** and adjust the anchor to match your characters (hair, clothing, props, art style). Press **🔄 Aplică anchorul la toate clipurile**.
-2. In section 2, tune each clip's **Action & Camera** text. The anchor and look block are re-applied automatically.
-3. Load your **Start Image** in section 3. It becomes Frame 0 of **Clip #1** in the queue.
-4. Check **Extend from Clip #N last frame** on clips 2+ to inherit the previous clip's final frame (last-frame V2V). Strength `0.78–0.85` works well; lower it if the character drifts.
-5. Press **▶️ Run Queue**. Completed segments are marked `done`; failures halt the batch.
-6. Press **🎬 Merge Completed Clips (FFmpeg)** to concatenate the finished clips into one movie.
+1. *(Optional)* Pick a **🎬 Cinematic Template** and press **Load Template** to start from a ready-made 3–5 shot sequence.
+2. Open **1b. Identity Anchor & Look** and adjust the anchor to match your characters (hair, clothing, props, art style). Press **🔄 Apply Anchor to All Clips**.
+3. In section 2, tune each clip's **Action & Camera** text. The anchor and look block are re-applied automatically.
+4. Add or remove segments to reach the film length you want — there is no limit — and set each clip between **0.5 and 20 s**.
+5. Load your **Start Image** in section 3. It becomes Frame 0 of **Clip #1** only; later clips inherit continuity from the previous clip.
+6. Leave **Extend from Clip #N last frame** checked on clips 2+ so every scene starts from the previous scene's final frame (last-frame V2V). Strength `0.78–0.85` works well; lower it if the character drifts.
+7. Press **▶️ Run Queue**. Completed segments are marked `done`; failures halt the batch.
+8. Press **🎬 Merge Completed Clips (FFmpeg)** to concatenate the finished clips into one long movie.
 
-> Tip: reuse the same seed across clips (shown in the metadata panel) for extra consistency, and keep segments around 3–6 s to limit drift. A deeper guide, with a complete worked example, is in [`docs/PROMPT_GUIDE.md`](docs/PROMPT_GUIDE.md).
+> Tip: reuse the same seed across clips (shown in the metadata panel) for extra consistency, and keep segments around 3–8 s to limit drift while still allowing multi-minute films. A deeper guide, with a complete worked example, is in [`docs/PROMPT_GUIDE.md`](docs/PROMPT_GUIDE.md).
 
 ## HTTP API
 

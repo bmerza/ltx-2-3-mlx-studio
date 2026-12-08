@@ -141,10 +141,11 @@ stateDiagram-v2
 The identity anchor is global UI state, not server state:
 
 - `IDENTITY_DEFAULTS` is injected from Python (`IDENTITY_ANCHOR_DEFAULT`, `LOOK_BLOCK_DEFAULT`, `CLIP_ACTIONS_DEFAULT`).
+- `CINEMATIC_TEMPLATES` is injected from Python and generates both the `<select>` options and the `CINEMATIC_TEMPLATES` JS object. `loadCinematicTemplate()` replaces `queueItems`, composes each prompt through `composeClipPrompt()`, and enables `link_prev` on every clip after the first.
 - Each queue item stores `action` (the variable part) and `prompt` (the composed text).
 - `composeClipPrompt(action)` builds the three labelled blocks.
 - `extractClipAction(text)` recovers the action when a user pastes a full prompt (marker-based, with a prefix/suffix fallback).
-- Editing the anchor and pressing **Aplică** recomposes every item's prompt while preserving its action.
+- Editing the anchor and pressing **Apply Anchor to All Clips** recomposes every item's prompt while preserving its action.
 
 ## Image and video handling
 
@@ -191,6 +192,7 @@ Each successful generation writes a sibling JSON file and embeds the same object
 
 - **New pipelines/presets** — extend the `<select>` markup and, if needed, the argv builder.
 - **New V2V transforms** — add entries to `V2V_TRANSFORMS`; the UI options and JS presets are generated automatically.
+- **New cinematic templates** — add an entry to `CINEMATIC_TEMPLATES`; the dropdown, composed prompts and last-frame links are generated automatically.
 - **New prompts/anchor** — change the `IDENTITY_*` / `CLIP_ACTIONS_DEFAULT` constants.
 - **Persistence** — the queue can be exported/imported as JSON from the UI; a database is intentionally out of scope.
 

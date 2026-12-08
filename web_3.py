@@ -183,6 +183,113 @@ CLIP_ACTIONS_DEFAULT = [
     "tilt-up revealing golden light through the leaves, soft bokeh.",
 ]
 
+# Cinematic storyboard templates: ready-made multi-shot sequences for long-form video.
+# Each clip stores only the variable "[ACTION & CAMERA]" block; the front-end composes
+# it with the identity anchor and look block, so any cast or art style can be used.
+# Every clip after the first is chained to the previous one via "extend last frame".
+CINEMATIC_TEMPLATES = {
+    "three_act": {
+        "label": "Three-Act Short Film (Establish, Confront, Resolve)",
+        "description": "A complete narrative arc in three connected shots.",
+        "clips": [
+            {"action": "Wide establishing shot of the scene at a calm moment; the main subject is introduced in the environment, slow dolly-in, natural ambient motion, clear sense of place.", "duration_sec": 8.0, "strength": 0.85},
+            {"action": "Medium shot as a conflict or tension arrives; the subject reacts and turns toward the source, handheld camera pushes in, rising drama, sharper lighting contrast.", "duration_sec": 10.0, "strength": 0.83},
+            {"action": "Resolution beat: the subject makes a decisive move, the tension releases into a warm final image, camera pulls back and settles, gentle slow motion.", "duration_sec": 8.0, "strength": 0.83},
+        ],
+    },
+    "heros_journey": {
+        "label": "Hero's Journey (Ordinary World to Return)",
+        "description": "Five beats of the classic mythic structure, built to chain seamlessly.",
+        "clips": [
+            {"action": "Ordinary World: calm establishing shot of the hero at home or work, small daily actions, ambient light, slow lateral dolly, peaceful atmosphere.", "duration_sec": 6.0, "strength": 0.85},
+            {"action": "Call to Adventure: an unexpected event draws the hero's attention; the hero turns, eyes widen, camera pushes in quickly, light shifts and wind picks up.", "duration_sec": 6.0, "strength": 0.83},
+            {"action": "Crossing the Threshold: the hero steps into a new environment; wide tracking shot follows from behind, the world opens up, mist and depth.", "duration_sec": 7.0, "strength": 0.82},
+            {"action": "Ordeal: the hero faces the greatest obstacle; fast handheld camera, dynamic action, debris and sparks, high contrast rim light, peak intensity.", "duration_sec": 8.0, "strength": 0.82},
+            {"action": "Return: the hero emerges changed and walks toward the light; slow-motion hero shot, warm backlight, camera cranes up, triumphant calm.", "duration_sec": 7.0, "strength": 0.83},
+        ],
+    },
+    "product_ad": {
+        "label": "Product Commercial (Teaser, Detail, Hero, CTA)",
+        "description": "A polished four-shot spot for a product or brand.",
+        "clips": [
+            {"action": "Teaser: the product is revealed in silhouette on a dark seamless background, a single rim light traces its edge, slow orbit, subtle floating particles.", "duration_sec": 4.0, "strength": 0.85},
+            {"action": "Macro detail: extreme close-up glides across the product's materials and textures, shallow depth of field, crisp specular highlights, precise mechanical motion.", "duration_sec": 5.0, "strength": 0.83},
+            {"action": "Hero shot: the product rotates on a reflective pedestal, studio softboxes bloom, light sweeps across the surface, confident slow push-in.", "duration_sec": 6.0, "strength": 0.83},
+            {"action": "Call to action: the product settles into a clean final composition, logo space opens, shallow bokeh background, gentle camera drift to a lock-up.", "duration_sec": 4.0, "strength": 0.84},
+        ],
+    },
+    "documentary": {
+        "label": "Documentary Montage (Establish, Portrait, Detail, Pull-back)",
+        "description": "Observational, naturalistic coverage of a real subject.",
+        "clips": [
+            {"action": "Establishing shot of the location at golden hour, natural handheld movement, people and activity in the background, documentary realism, available light.", "duration_sec": 7.0, "strength": 0.85},
+            {"action": "Subject portrait: medium close-up of the main subject speaking or working, subtle handheld sway, honest expression, soft window light, shallow focus.", "duration_sec": 8.0, "strength": 0.84},
+            {"action": "Detail cutaway: hands, tools or environment in close-up, observational framing, natural motion, texture and authenticity, gentle rack focus.", "duration_sec": 5.0, "strength": 0.83},
+            {"action": "Pull-back: the camera slowly retreats from the subject into the wider world, revealing context and scale, natural sound-stage atmosphere, dusk light.", "duration_sec": 7.0, "strength": 0.83},
+        ],
+    },
+    "music_video": {
+        "label": "Music Video Beat Montage (Verse, Build, Chorus, Drop)",
+        "description": "Rhythm-driven cuts designed to follow a track's energy.",
+        "clips": [
+            {"action": "Verse: moody medium shot of the performer in low-key light, slow swaying motion, drifting haze, restrained camera movement, intimate atmosphere.", "duration_sec": 5.0, "strength": 0.84},
+            {"action": "Build: energy rises, lights pulse faster, the camera begins to orbit, clothing and hair move with the beat, lens flares bloom.", "duration_sec": 5.0, "strength": 0.83},
+            {"action": "Chorus: explosive wide shot, saturated color wash, confetti or sparks, fast whip-pan into the performer, high-energy choreography, strobe accents.", "duration_sec": 6.0, "strength": 0.82},
+            {"action": "Drop: freeze into a stylized hero pose, slow-motion hair and fabric, dramatic backlight, camera snap-zooms out, crowd silhouettes in the haze.", "duration_sec": 6.0, "strength": 0.82},
+        ],
+    },
+    "horror": {
+        "label": "Horror Slow-Burn (Calm, Unease, Reveal, Chase)",
+        "description": "A tension curve that escalates from quiet dread to pursuit.",
+        "clips": [
+            {"action": "Calm: wide shot of an empty hallway or forest at night, still air, dim practical light, almost imperceptible camera drift, deep shadows.", "duration_sec": 8.0, "strength": 0.85},
+            {"action": "Unease: the subject notices something off-camera, breathing quickens, camera creeps forward at a crawl, a distant sound, colder light.", "duration_sec": 8.0, "strength": 0.84},
+            {"action": "Reveal: a shape emerges from the dark, the subject recoils, hard snap-zoom, harsh flickering light, desaturated palette, high contrast.", "duration_sec": 6.0, "strength": 0.82},
+            {"action": "Chase: frantic handheld run through tight spaces, motion blur, swinging lights, the camera whips around corners, breathless momentum.", "duration_sec": 6.0, "strength": 0.82},
+        ],
+    },
+    "travel": {
+        "label": "Travel Postcard (Arrival, Explore, Golden Hour, Farewell)",
+        "description": "A warm, aspirational travel sequence.",
+        "clips": [
+            {"action": "Arrival: wide shot of a destination revealed from a moving vehicle or doorway, bright daylight, inviting color, slow push-in, sense of discovery.", "duration_sec": 6.0, "strength": 0.85},
+            {"action": "Explore: tracking shot through a lively street or landscape, the subject walks and looks around, natural motion, rich detail, gentle handheld energy.", "duration_sec": 7.0, "strength": 0.84},
+            {"action": "Golden hour: the subject pauses at a viewpoint as sunlight flares across the frame, slow orbit, warm haze, lens flare, serene expression.", "duration_sec": 8.0, "strength": 0.83},
+            {"action": "Farewell: the subject walks away toward the horizon, camera holds and slowly pulls up, long shadows, nostalgic warm grade, soft fade in light.", "duration_sec": 6.0, "strength": 0.83},
+        ],
+    },
+    "action_chase": {
+        "label": "Action Chase (Setup, Pursuit, Obstacle, Escape)",
+        "description": "High-tempo pursuit with escalating stakes.",
+        "clips": [
+            {"action": "Setup: the subject spots the threat and breaks into motion, quick handheld push-in, tense framing, urban or industrial background, urgent energy.", "duration_sec": 5.0, "strength": 0.85},
+            {"action": "Pursuit: low tracking shot racing alongside the subject, motion blur, weaving through obstacles, dust and sparks, aggressive camera shake.", "duration_sec": 7.0, "strength": 0.82},
+            {"action": "Obstacle: a sudden barrier forces a dramatic evasion, slow-motion near-miss, debris flying, high shutter clarity, dramatic side light.", "duration_sec": 6.0, "strength": 0.82},
+            {"action": "Escape: the subject bursts into open space and does not look back, camera cranes up as the threat recedes, dust settling, exhale of relief.", "duration_sec": 6.0, "strength": 0.83},
+        ],
+    },
+    "romance": {
+        "label": "Romance Meet-Cute (Glance, Approach, Connection, Parting)",
+        "description": "A soft, intimate four-beat love story.",
+        "clips": [
+            {"action": "Glance: two subjects notice each other across a room or street, shallow depth of field, warm ambient light, time seems to slow, gentle push-in.", "duration_sec": 6.0, "strength": 0.85},
+            {"action": "Approach: one subject crosses the space toward the other, smooth tracking shot, soft bokeh background, hopeful expression, natural light bloom.", "duration_sec": 7.0, "strength": 0.84},
+            {"action": "Connection: close two-shot, they laugh and lean in, intimate handheld framing, golden hour glow, delicate rim light on hair and faces.", "duration_sec": 8.0, "strength": 0.83},
+            {"action": "Parting: they separate with a lingering look, one walks away while the camera stays, warm city lights, soft focus, bittersweet atmosphere.", "duration_sec": 6.0, "strength": 0.83},
+        ],
+    },
+    "nature_epic": {
+        "label": "Nature Timelapse Epic (Dawn, Day, Storm, Dusk)",
+        "description": "A sweeping landscape arc across a single day.",
+        "clips": [
+            {"action": "Dawn: misty valley at first light, camera glides low over the terrain, cool blue shadows giving way to warm pink highlights, serene stillness.", "duration_sec": 6.0, "strength": 0.85},
+            {"action": "Day: bright aerial sweep across mountains, rivers and forest, crisp detail, drifting clouds, smooth forward motion, vast scale.", "duration_sec": 7.0, "strength": 0.84},
+            {"action": "Storm: dark clouds roll in, wind bends the trees, rain and lightning in the distance, dramatic contrast, heightened motion, ominous energy.", "duration_sec": 6.0, "strength": 0.82},
+            {"action": "Dusk: the storm clears into a glowing sunset, reflections on wet ground, camera rises to reveal the horizon, calm after the storm, rich amber light.", "duration_sec": 7.0, "strength": 0.83},
+        ],
+    },
+}
+
 
 def seconds_to_ltx_frames(seconds: float, fps: int) -> int:
     """Convert target duration (up to 20s) and FPS (up to 50) into valid 8k + 1 frame count."""
@@ -637,18 +744,18 @@ HTML_PAGE = """<!DOCTYPE html>
 
     <!-- EDITABLE FIXED IDENTITY ANCHOR -->
     <div class="card identity-panel">
-      <h2>🎭 1b. Identity Anchor &amp; Look (fixe, editabile)</h2>
+      <h2>🎭 1b. Identity Anchor &amp; Look (Fixed &amp; Editable)</h2>
       <div style="font-size:0.82rem; color:#9ca3af;">
-        Textul de aici se adaugă automat la <strong>toate</strong> clipurile din Storyboard Queue. Modifică-l ca să corespundă exact pozei tale (păr, haine, culoarea calului). Schimbarea se aplică la clipuri când apeși butonul de mai jos sau când părăsești câmpul.
+        The text here is automatically prepended/appended to <strong>all</strong> clips in the Storyboard Queue. Adjust it to match your character reference (hair, clothing, props, art style). Changes apply when clicking the button below or exiting the field.
       </div>
-      <label>Identity Anchor (identic în toate clipurile)</label>
+      <label>Identity Anchor (Identical across all clips)</label>
       <textarea id="identityAnchor" rows="6" onchange="applyIdentityToQueue()"></textarea>
-      <label>Lighting &amp; Look (identic în toate clipurile)</label>
+      <label>Lighting &amp; Look (Identical across all clips)</label>
       <textarea id="lookBlock" rows="2" onchange="applyIdentityToQueue()"></textarea>
       <div class="btn-row">
-        <button type="button" class="btn-secondary" onclick="applyIdentityToQueue()">🔄 Aplică anchorul la toate clipurile</button>
+        <button type="button" class="btn-secondary" onclick="applyIdentityToQueue()">🔄 Apply Anchor to All Clips</button>
       </div>
-      <div class="identity-hint">În fiecare clip vezi doar partea variabilă (Action &amp; Camera) între marcajele <code>[ACTION &amp; CAMERA]</code> și <code>[LIGHTING &amp; LOOK]</code>.</div>
+      <div class="identity-hint">In each clip, you only edit the variable part (Action &amp; Camera) between <code>[ACTION &amp; CAMERA]</code> and <code>[LIGHTING &amp; LOOK]</code>.</div>
     </div>
 
     <!-- STORYBOARD MULTI-SEGMENT QUEUE -->
@@ -657,7 +764,13 @@ HTML_PAGE = """<!DOCTYPE html>
       <div style="font-size:0.82rem; color:#9ca3af;">
         Adjust each clip's duration (<strong>0.5s – 20.0s</strong>) based on prompt complexity, auto-estimate duration from prompt length, enhance each segment individually with Gemma, and merge into a final movie.
       </div>
-      <div class="identity-hint">ℹ️ Dacă ai încărcat <strong>Start Image</strong> în secțiunea 3, aceasta este folosită automat ca Frame 0 pentru <strong>Clip #1</strong> din queue. Clipurile următoare folosesc checkbox-ul „Extend from Clip #N last frame".</div>
+      <div class="identity-hint">ℹ️ If you uploaded a <strong>Start Image</strong> in section 3, it is automatically used as Frame 0 for <strong>Clip #1</strong> in the queue. Subsequent clips use the "Extend from Clip #N last frame" option.</div>
+      <div class="btn-row" style="margin-top:8px;">
+        <label style="margin:0; white-space:nowrap; color:#93c5fd;">🎬 Cinematic Template:</label>
+        <select id="templateSelect" onchange="describeTemplate()" style="flex:1; min-width:220px;">__CINEMATIC_TEMPLATE_OPTIONS__</select>
+        <button type="button" class="btn-secondary" onclick="loadCinematicTemplate()">Load Template</button>
+      </div>
+      <div class="identity-hint" id="templateHint">Load a ready-made multi-shot sequence, then fine-tune each clip. The identity anchor and look block are applied automatically.</div>
       <div class="queue-summary" id="queueSummary">
         <span>Total Clips: 0</span>
         <span>Total Duration: 0.0s (0 frames)</span>
@@ -686,7 +799,7 @@ HTML_PAGE = """<!DOCTYPE html>
           <label>Start Image (Frame 0)</label>
           <input type="file" id="startImgInput" accept="image/*" onchange="loadImg('startImgInput', 'startPreview', 'start')">
           <img id="startPreview" class="preview-thumb">
-          <div class="identity-hint">Valabil și pentru <strong>Clip #1</strong> din Storyboard Queue (nu doar pentru Generate Single Clip).</div>
+          <div class="identity-hint">Also applies to <strong>Clip #1</strong> in the Storyboard Queue (not just Generate Single Clip).</div>
           <div class="row-2">
             <div>
               <label>Strength</label>
@@ -932,6 +1045,7 @@ HTML_PAGE = """<!DOCTYPE html>
 const SYNONYMS = __SYNONYMS_JSON__;
 const V2V_TRANSFORMS = __V2V_TRANSFORMS_JSON__;
 const IDENTITY_DEFAULTS = __IDENTITY_DEFAULTS_JSON__;
+const CINEMATIC_TEMPLATES = __CINEMATIC_TEMPLATES_JSON__;
 let imagesData = { start: null, end: null };
 let videoData = null;
 let serverV2vPath = null;
@@ -1018,6 +1132,40 @@ function applyIdentityToQueue() {
     item.prompt = composeClipPrompt(action);
   });
   renderQueue();
+}
+
+function describeTemplate() {
+  const key = document.getElementById('templateSelect').value;
+  const tpl = CINEMATIC_TEMPLATES[key];
+  const hint = document.getElementById('templateHint');
+  if (!tpl) {
+    hint.textContent = 'Load a ready-made multi-shot sequence, then fine-tune each clip. The identity anchor and look block are applied automatically.';
+    return;
+  }
+  let total = 0;
+  tpl.clips.forEach(c => { total += parseFloat(c.duration_sec) || 0; });
+  hint.textContent = tpl.description + ' ' + tpl.clips.length + ' clips, about ' + total.toFixed(1) + 's before last-frame extension.';
+}
+
+function loadCinematicTemplate() {
+  const key = document.getElementById('templateSelect').value;
+  const tpl = CINEMATIC_TEMPLATES[key];
+  if (!tpl) return;
+  if (queueItems.length > 0 && !confirm('Replace the current storyboard queue with the "' + tpl.label + '" template?')) return;
+  const base = Date.now();
+  queueItems = tpl.clips.map((c, idx) => ({
+    id: base + idx,
+    action: c.action,
+    prompt: composeClipPrompt(c.action),
+    duration_sec: c.duration_sec || 4.0,
+    link_prev: idx > 0,
+    strength: c.strength || 0.82,
+    status: 'pending',
+    output_file: '',
+    video_url: ''
+  }));
+  renderQueue();
+  describeTemplate();
 }
 
 function computeValidFrames(sec, fps) {
@@ -1588,11 +1736,20 @@ applyIdentityToQueue();
 _V2V_OPTIONS_HTML = "\n".join(
     f'<option value="{k}">{v["label"]}</option>' for k, v in V2V_TRANSFORMS.items()
 )
+_CINEMATIC_TEMPLATE_OPTIONS_HTML = (
+    '<option value="">— choose a cinematic template —</option>'
+    + "\n".join(
+        f'<option value="{k}">{v["label"]}</option>'
+        for k, v in CINEMATIC_TEMPLATES.items()
+    )
+)
 HTML_PAGE = (
     HTML_PAGE
     .replace("__SYNONYMS_JSON__", json.dumps(SYNONYMS))
     .replace("__V2V_TRANSFORMS_JSON__", json.dumps(V2V_TRANSFORMS))
     .replace("__V2V_TRANSFORM_OPTIONS__", _V2V_OPTIONS_HTML)
+    .replace("__CINEMATIC_TEMPLATES_JSON__", json.dumps(CINEMATIC_TEMPLATES, ensure_ascii=True))
+    .replace("__CINEMATIC_TEMPLATE_OPTIONS__", _CINEMATIC_TEMPLATE_OPTIONS_HTML)
     .replace("__IDENTITY_DEFAULTS_JSON__", json.dumps({
         "anchor": IDENTITY_ANCHOR_DEFAULT,
         "look": LOOK_BLOCK_DEFAULT,

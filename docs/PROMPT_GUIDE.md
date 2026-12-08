@@ -15,6 +15,8 @@ The storyboard queue is built around a simple idea: **keep the identity fixed, v
 
 `web_3.py` ships with an editable default (a mother and her little girl riding a horse in a park). Change the anchor and look in section **1b** to match your own reference image, then edit only the per-clip action text.
 
+> **Start from a template.** The **🎬 Cinematic Template** menu in section 2 loads one of ten ready-made multi-shot sequences (Three-Act, Hero's Journey, Product Commercial, Documentary, Music Video, Horror, Travel, Action Chase, Romance, Nature Epic). Each loads with the anchor and look already composed and every clip after the first linked to the previous clip's last frame, so you only need to adjust the action text.
+
 ## Writing the identity anchor
 
 Include, in this order:
